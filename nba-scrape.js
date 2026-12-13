@@ -5,23 +5,9 @@ const admin = require('firebase-admin');
 
 
 
-//Service Account for access
-var serviceAccount = {
-  "type": "service_account",
-  "project_id": "hoopfire-api",
-  "private_key_id": "REDACTED",
-  "private_key": "REDACTED",
-  "client_email": "hoopfire-admin@hoopfire-api.iam.gserviceaccount.com",
-  "client_id": "116333503444229940434",
-  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
-  "token_uri": "https://accounts.google.com/o/oauth2/token",
-  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
-  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/hoopfire-admin%40hoopfire-api.iam.gserviceaccount.com"
-}
-
-//Init app
+//Init app (credentials come from GOOGLE_APPLICATION_CREDENTIALS)
 admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount)
+  credential: admin.credential.applicationDefault()
 });
 
 var db = admin.firestore();
